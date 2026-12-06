@@ -32,6 +32,7 @@ const TARGETS: Record<string, string> = {
   projects: '/#projects',
   activity: '/activity',
   course: '/#course',
+  blog: '/#blog',
   guestbook: '/guestbook',
 };
 
@@ -42,7 +43,7 @@ const HELP = [
   'ls                 이동할 수 있는 곳 목록',
   'cd <이름>          섹션/페이지로 이동 (예: cd projects)',
   'projects           프로젝트 목록',
-  'open <이름>        github · blog · repo · demo 또는 프로젝트 열기',
+  'open <이름>        github · blog · repo · demo 또는 프로젝트 상세 열기',
   'whoami · cat about 자기소개',
   'theme [light|dark] 테마 바꾸기',
   'history · date · echo · clear',
@@ -96,14 +97,14 @@ export function Terminal({ projects, links, whoami, about }: TerminalProps) {
       case 'help':
         return out(HELP);
       case 'ls':
-        return out('about/  skills/  projects/  activity/  course/  guestbook/');
+        return out('about/  skills/  projects/  activity/  course/  blog/  guestbook/');
       case 'cd': {
         const key = arg.replace(/\/$/, '').toLowerCase();
         if (!key) return out('이동할 곳을 입력하세요. 예: cd projects');
         if (key.startsWith('projects/')) {
           const slug = key.slice('projects/'.length);
           if (projects.some((p) => p.slug === slug)) {
-            go(`/#project-${slug}`);
+            go(`/projects/${slug}`);
             return out(`→ ${projects.find((p) => p.slug === slug)?.title}`);
           }
         }
@@ -125,7 +126,7 @@ export function Terminal({ projects, links, whoami, about }: TerminalProps) {
         const byIndex = projects[Number(key) - 1];
         const project = byIndex ?? projects.find((p) => p.slug === key);
         if (project) {
-          go(`/#project-${project.slug}`);
+          go(`/projects/${project.slug}`);
           return out(`→ ${project.title}`);
         }
         return err(`open: ${arg || '(없음)'}: github, blog, repo, demo 또는 프로젝트 번호/이름을 입력하세요.`);

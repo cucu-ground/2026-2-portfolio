@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getGuestbookEntries } from '@/lib/guestbook';
+import { getGuestbookPage } from '@/lib/guestbook';
 import { hasMongoUri } from '@/lib/mongodb';
 import { formatDate } from '@/lib/format';
 import type { GuestbookEntry } from '@/lib/types';
@@ -13,7 +13,7 @@ export async function GuestbookPreview() {
   let entries: GuestbookEntry[] = [];
   let total = 0;
   try {
-    ({ entries, total } = await getGuestbookEntries(3));
+    ({ entries, total } = await getGuestbookPage(null, 3));
   } catch (err) {
     console.error('[guestbook] 미리보기 불러오기 실패', err);
     return <p className="notice">지금은 방명록을 불러오지 못했어요. 잠시 후 다시 확인해주세요.</p>;
@@ -39,6 +39,11 @@ export async function GuestbookPreview() {
         {entries.map((e) => (
           <li key={e.id} className={`card ${styles.gbCard}`}>
             <p className={styles.gbMessage}>{e.message}</p>
+            {e.reply && (
+              <p className={styles.gbReply}>
+                <span className="badge badge-accent">주인장</span> {e.reply.message}
+              </p>
+            )}
             <p className={styles.gbMeta}>
               <b>{e.name}</b>
               <time dateTime={e.createdAt}>{formatDate(e.createdAt)}</time>

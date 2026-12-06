@@ -18,6 +18,17 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactCompiler: true,
   poweredByHeader: false,
+  images: {
+    // next/image로 최적화할 수 있는 경로: 저장소에 있는 이미지와 관리자가 올린 이미지(/media/<id>)만
+    localPatterns: [
+      { pathname: '/images/**', search: '' },
+      { pathname: '/media/**', search: '' },
+    ],
+  },
+  experimental: {
+    // 관리자 이미지 업로드(최대 4MB) + 폼 데이터 여유분. 기본값은 1MB.
+    serverActions: { bodySizeLimit: '5mb' },
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

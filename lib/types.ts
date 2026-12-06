@@ -16,6 +16,13 @@ export type CourseProject = {
   features: string[];
 };
 
+export type ProfileLinks = {
+  github: string;
+  blog: string;
+  // 블로그 RSS 주소 (비어 있으면 블로그 섹션을 숨김)
+  rss: string;
+};
+
 export type Profile = {
   handle: string;
   tagline: string;
@@ -26,13 +33,15 @@ export type Profile = {
   about: string[];
   facts: Fact[];
   now: NowItem[];
-  links: { github: string; blog: string };
+  links: ProfileLinks;
   course: CourseProject;
 };
 
 // ---------- 프로젝트 ----------
 
 export type ProjectImage = { src: string; alt: string; width: number; height: number };
+
+export type ProjectLink = { label: string; url: string };
 
 export type Project = {
   slug: string;
@@ -42,6 +51,12 @@ export type Project = {
   description: string;
   results: string[];
   images: ProjectImage[];
+  // 상세 페이지용 (비어 있으면 해당 영역을 표시하지 않음)
+  period: string;
+  role: string;
+  links: ProjectLink[];
+  body: string; // Markdown
+  published: boolean;
 };
 
 // DB에서 읽을 때 붙는 값 (좋아요 수)
@@ -74,11 +89,43 @@ export type SkillGroup = {
 
 // ---------- 방명록 ----------
 
+export type GuestbookReply = {
+  message: string;
+  createdAt: string; // ISO
+  updatedAt: string; // ISO
+};
+
 export type GuestbookEntry = {
   id: string;
   name: string;
   message: string;
   createdAt: string; // ISO
+  editedAt?: string; // ISO
+  reply?: GuestbookReply;
+  // 작성할 때 비밀번호를 정했는지 (방문자가 직접 수정 · 삭제할 수 있는지)
+  editable: boolean;
+};
+
+// 관리자 화면에서만 쓰는 값
+export type AdminGuestbookEntry = GuestbookEntry & {
+  hidden: boolean;
+  adminSeen: boolean;
+};
+
+export type GuestbookPage = {
+  entries: GuestbookEntry[];
+  nextCursor: string | null;
+  total: number;
+};
+
+// ---------- 블로그 ----------
+
+export type BlogPost = {
+  title: string;
+  url: string;
+  publishedAt: string; // ISO (알 수 없으면 빈 문자열)
+  excerpt: string;
+  category: string;
 };
 
 export type DataSource = 'mongodb' | 'fallback';

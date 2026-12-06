@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import { Inconsolata, Noto_Sans_KR } from 'next/font/google';
 import type { ReactNode } from 'react';
 import './globals.css';
-import { SiteHeader } from '@/components/SiteHeader';
 import { themeInitScript } from '@/lib/theme';
 import { siteDescription, siteUrl } from '@/lib/site';
 
@@ -34,6 +33,7 @@ export const metadata: Metadata = {
     title: 'cucu — 보안 전공 대학생 포트폴리오',
     description: siteDescription,
   },
+  twitter: { card: 'summary_large_image' },
 };
 
 export const viewport: Viewport = {
@@ -43,7 +43,8 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+// modal: 이미지 크게 보기 같은 모달을 그리는 Parallel Route 슬롯 (app/@modal)
+export default function RootLayout({ children, modal }: { children: ReactNode; modal: ReactNode }) {
   return (
     // 테마 스크립트가 data-theme / class를 먼저 바꾸므로 html 속성 불일치 경고는 무시
     // data-scroll-behavior: 페이지 이동 때는 부드러운 스크롤을 끄고 바로 맨 위로 (같은 페이지 안 이동은 부드럽게)
@@ -60,8 +61,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a href="#main" className="skip-link">
           본문으로 건너뛰기
         </a>
-        <SiteHeader />
-        <main id="main">{children}</main>
+        {children}
+        {modal}
       </body>
     </html>
   );

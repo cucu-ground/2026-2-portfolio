@@ -13,7 +13,7 @@ const profileSchema = new Schema(
     about: [String],
     facts: [{ _id: false, label: String, value: String }],
     now: [{ _id: false, label: String, detail: String, href: String }],
-    links: { github: String, blog: String },
+    links: { github: String, blog: String, rss: String },
     course: {
       course: String,
       title: String,

@@ -67,7 +67,7 @@ export function ActivityExplorer({ activities }: { activities: Activity[] }) {
                   <h3 className={styles.title}>{a.title}</h3>
                   {a.description && <p className={styles.desc}>{a.description}</p>}
                   {a.projectSlug && (
-                    <Link href={`/#project-${a.projectSlug}`} className={styles.project}>
+                    <Link href={`/projects/${a.projectSlug}`} className={styles.project}>
                       관련 프로젝트 보기 <ArrowRight size={14} />
                     </Link>
                   )}

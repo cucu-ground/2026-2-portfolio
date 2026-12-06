@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { DecryptText } from './DecryptText';
-import { ArrowRight } from './icons';
+import { ArrowRight, ArrowUpRight } from './icons';
 
 export function SectionHead({
   index,
@@ -12,7 +12,7 @@ export function SectionHead({
   index?: string;
   title: string;
   desc?: string;
-  action?: { href: string; label: string };
+  action?: { href: string; label: string; external?: boolean };
   as?: 'h1' | 'h2';
 }) {
   return (
@@ -22,11 +22,16 @@ export function SectionHead({
         <DecryptText as={as} text={title} className="sec-title" />
         {desc && <p className="sec-desc">{desc}</p>}
       </div>
-      {action && (
-        <Link href={action.href} className="more-link">
-          {action.label} <ArrowRight />
-        </Link>
-      )}
+      {action &&
+        (action.external ? (
+          <a href={action.href} target="_blank" rel="noopener noreferrer" className="more-link">
+            {action.label} <ArrowUpRight />
+          </a>
+        ) : (
+          <Link href={action.href} className="more-link">
+            {action.label} <ArrowRight />
+          </Link>
+        ))}
     </div>
   );
 }

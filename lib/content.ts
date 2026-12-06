@@ -1,6 +1,6 @@
-// 포트폴리오 원본 데이터 (MongoDB 시드)
-// 내용을 고치고 저장하면, 다음 요청 때 MongoDB 문서가 이 내용으로 자동 동기화된다.
-// (좋아요 수, 방명록처럼 사용자가 만든 데이터는 동기화 대상이 아니라서 그대로 유지된다.)
+// 포트폴리오 초기 데이터 (MongoDB 시드)
+// - DB가 비어 있을 때 한 번만 MongoDB에 들어간다. 그 뒤로는 관리자 페이지(/admin)에서 고친 내용이 기준이다.
+// - DB에 연결할 수 없을 때 사이트가 통째로 죽지 않도록 보여주는 기본 데이터로도 쓴다.
 
 import type { Activity, Profile, Project, SkillGroup } from './types';
 
@@ -43,6 +43,7 @@ export const profile: Profile = {
   links: {
     github: 'https://github.com/cucu-ground',
     blog: 'https://cucu0417.tistory.com/',
+    rss: 'https://cucu0417.tistory.com/rss',
   },
   course: {
     course: '웹서버보안프로그래밍',
@@ -70,9 +71,13 @@ export const profile: Profile = {
   },
 };
 
-// 프로젝트는 기존 포트폴리오와 같은 수준으로만 적는다: 태그, 제목, 설명, 결과, 화면
+// 프로젝트 카드: 태그, 제목, 설명, 결과, 화면
+// 상세 페이지용 값(기간, 역할, 링크, 본문)은 관리자 페이지에서 채운다. 비어 있으면 상세 페이지에서 해당 영역을 숨긴다.
+const detailDefaults = { period: '', role: '', links: [], body: '', published: true };
+
 export const projects: Project[] = [
   {
+    ...detailDefaults,
     slug: 'isms-p-financial-consulting',
     order: 1,
     title: 'ISMS-P 기반 가상 금융회사 컨설팅',
@@ -87,6 +92,7 @@ export const projects: Project[] = [
     images: [],
   },
   {
+    ...detailDefaults,
     slug: 'board-pentest',
     order: 2,
     title: '게시판 구현 및 취약점 보고서 작성',
@@ -114,6 +120,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    ...detailDefaults,
     slug: 'sudo-cve-fuzzing',
     order: 3,
     title: 'sudo CVE 탐색',

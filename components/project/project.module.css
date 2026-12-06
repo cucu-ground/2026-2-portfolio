@@ -1,0 +1,314 @@
+/* ===================== 상세 페이지 ===================== */
+.head {
+  padding: calc(var(--header-h) + 64px) 0 48px;
+  border-bottom: 1px solid var(--border);
+}
+
+.headTop {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.title {
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  max-width: 860px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.meta div {
+  display: flex;
+  gap: 10px;
+}
+
+.meta dt {
+  font-family: var(--font-mono);
+  color: var(--muted);
+}
+
+.lead {
+  margin-top: 22px;
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--text-2);
+  max-width: 760px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.body {
+  /* 좌우 여백은 .container의 것을 그대로 쓴다 */
+  padding-top: 56px;
+  padding-bottom: 96px;
+  display: grid;
+  gap: 56px;
+}
+
+.block > h2 {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.results {
+  display: grid;
+  gap: 10px;
+  max-width: 760px;
+}
+
+.results li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  font-size: 16px;
+  color: var(--text-2);
+}
+
+.results li::before {
+  content: '→';
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.shots a {
+  display: block;
+  height: 380px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-2);
+}
+
+.shots img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.4s;
+}
+
+.shots a:hover img {
+  transform: scale(1.02);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding-bottom: 96px;
+}
+
+.pager a {
+  display: block;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.2s;
+}
+
+.pager a:hover {
+  border-color: var(--text);
+}
+
+.pager span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.pager b {
+  font-size: 16px;
+}
+
+.pagerNext {
+  grid-column: 2;
+  text-align: right;
+}
+
+/* ===================== 이미지 보기 ===================== */
+.viewer {
+  display: grid;
+  gap: 16px;
+}
+
+.viewerFrame {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 240px;
+}
+
+.viewerImage {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100svh - 300px);
+  border-radius: 4px;
+}
+
+.viewerModal .viewerFrame {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.viewerModal .viewerImage {
+  max-height: calc(100svh - 170px);
+}
+
+.viewerBar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.viewerInfo {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.viewerAlt {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--text-2);
+  max-width: 720px;
+}
+
+.viewerNav {
+  display: flex;
+  gap: 8px;
+}
+
+.viewerNav :global(.btn) {
+  padding: 0 14px;
+}
+
+/* 모달 */
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 24px;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog::backdrop {
+  background: rgb(10 11 13 / 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.dialogInner {
+  position: relative;
+  width: min(1200px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.35);
+}
+
+.dialogClose {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.dialogClose:hover {
+  border-color: var(--text);
+}
+
+:global(html:has(dialog[open])) {
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .shots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shots a {
+    height: 300px;
+  }
+  .pager {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pagerNext {
+    grid-column: 1;
+  }
+  .dialog {
+    padding: 10px;
+  }
+  .dialogInner {
+    padding: 14px;
+  }
+}

@@ -3,7 +3,7 @@
 import { useActionState, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { createGuestbookEntryAction, type GuestbookFormState } from '@/lib/actions';
-import { MESSAGE_MAX, NAME_MAX } from '@/lib/limits';
+import { GB_PASSWORD_MAX, GB_PASSWORD_MIN, MESSAGE_MAX, NAME_MAX } from '@/lib/limits';
 import styles from './guestbook.module.css';
 
 const initialState: GuestbookFormState = { status: 'idle', message: '' };
@@ -42,6 +42,30 @@ function Fields({ state }: { state: GuestbookFormState }) {
         {state.fieldErrors?.name && (
           <p id="gb-name-error" className={styles.fieldError}>
             {state.fieldErrors.name}
+          </p>
+        )}
+      </div>
+
+      <div className={styles.field}>
+        <label htmlFor="gb-password">비밀번호</label>
+        <input
+          id="gb-password"
+          name="password"
+          type="password"
+          required
+          minLength={GB_PASSWORD_MIN}
+          maxLength={GB_PASSWORD_MAX}
+          autoComplete="new-password"
+          aria-invalid={Boolean(state.fieldErrors?.password)}
+          aria-describedby={`gb-password-help${state.fieldErrors?.password ? ' gb-password-error' : ''}`}
+          placeholder={`${GB_PASSWORD_MIN}자 이상`}
+        />
+        <p id="gb-password-help" className={styles.help}>
+          나중에 이 글을 수정하거나 지울 때 써요.
+        </p>
+        {state.fieldErrors?.password && (
+          <p id="gb-password-error" className={styles.fieldError}>
+            {state.fieldErrors.password}
           </p>
         )}
       </div>
@@ -98,7 +122,7 @@ export function GuestbookForm() {
       </div>
 
       <p className={styles.privacy}>
-        이름과 메시지만 저장합니다. 도배 방지를 위해 접속 IP는 원문 대신 해시값으로만 10분간 보관한 뒤 자동 삭제됩니다.
+        이름과 메시지, 비밀번호의 해시값(원래 비밀번호로 되돌릴 수 없는 값)만 저장합니다. 도배 방지를 위해 접속 IP는 원문 대신 해시값으로만 10분간 보관한 뒤 자동 삭제됩니다.
       </p>
     </form>
   );
