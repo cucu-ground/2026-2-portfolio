@@ -79,35 +79,25 @@ export default async function AdminSettingsPage() {
           )}
         </section>
 
-        <section className={styles.panel} aria-labelledby="setup-title">
-          <h2 id="setup-title" className={styles.sectionTitle}>
-            채널 연결 방법
+        <section className={styles.panel} aria-labelledby="pw-title">
+          <h2 id="pw-title" className={styles.sectionTitle}>
+            비밀번호 바꾸기
           </h2>
-          <div className={styles.hint} style={{ display: 'grid', gap: 10, fontSize: 13 }}>
-            <p>
-              비밀번호 같은 값은 화면에서 저장하지 않고 <b>환경변수</b>(Vercel → Settings → Environment Variables, 로컬은{' '}
-              <code className={styles.code}>.env.local</code>)에만 넣어요. 넣은 뒤 다시 배포하면 위에 &lsquo;연결됨&rsquo;으로
-              표시돼요.
-            </p>
-            <p>
-              <b>Gmail</b>: Google 계정 → 보안 → 2단계 인증을 켜고 → &lsquo;앱 비밀번호&rsquo;에서 16자리 비밀번호를 만든 뒤
-              <br />
-              <code className={styles.code}>GMAIL_USER=내주소@gmail.com</code>
-              <br />
-              <code className={styles.code}>GMAIL_APP_PASSWORD=abcd efgh ijkl mnop</code>
-              <br />
-              받는 주소를 바꾸려면 <code className={styles.code}>NOTIFY_EMAIL_TO</code> (쉼표로 여러 개)
-            </p>
-            <p>
-              <b>다른 메일 서버</b>: <code className={styles.code}>SMTP_HOST</code>, <code className={styles.code}>SMTP_PORT</code>,{' '}
-              <code className={styles.code}>SMTP_USER</code>, <code className={styles.code}>SMTP_PASS</code>,{' '}
-              <code className={styles.code}>NOTIFY_EMAIL_TO</code>
-            </p>
-            <p>
-              <b>Discord · Slack</b>: 채널 설정에서 웹훅 주소를 만들어{' '}
-              <code className={styles.code}>NOTIFY_WEBHOOK_URL</code>에 넣어요.
-            </p>
-          </div>
+          <p className={styles.hint} style={{ marginBottom: 14 }}>
+            {admin.username} 계정 · 바꾸면 다른 기기에서 로그인한 상태도 모두 풀려요.
+          </p>
+          <ActionForm action={changePasswordAction} submitLabel="비밀번호 바꾸기" resetOnSuccess>
+            <TextField name="currentPassword" label="지금 비밀번호" type="password" autoComplete="current-password" required />
+            <TextField
+              name="newPassword"
+              label="새 비밀번호"
+              type="password"
+              autoComplete="new-password"
+              required
+              hint="10자 이상"
+            />
+            <TextField name="confirmPassword" label="새 비밀번호 확인" type="password" autoComplete="new-password" required />
+          </ActionForm>
         </section>
       </div>
 
@@ -151,27 +141,6 @@ export default async function AdminSettingsPage() {
             </table>
           </div>
         )}
-      </section>
-
-      <section className={`${styles.section} ${styles.panel}`} aria-labelledby="pw-title" style={{ maxWidth: 560 }}>
-        <h2 id="pw-title" className={styles.sectionTitle}>
-          비밀번호 바꾸기
-        </h2>
-        <p className={styles.hint} style={{ marginBottom: 14 }}>
-          {admin.email} 계정 · 바꾸면 다른 기기에서 로그인한 상태도 모두 풀려요.
-        </p>
-        <ActionForm action={changePasswordAction} submitLabel="비밀번호 바꾸기" resetOnSuccess>
-          <TextField name="currentPassword" label="지금 비밀번호" type="password" autoComplete="current-password" required />
-          <TextField
-            name="newPassword"
-            label="새 비밀번호"
-            type="password"
-            autoComplete="new-password"
-            required
-            hint="10자 이상"
-          />
-          <TextField name="confirmPassword" label="새 비밀번호 확인" type="password" autoComplete="new-password" required />
-        </ActionForm>
       </section>
     </>
   );

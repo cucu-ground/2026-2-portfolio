@@ -1,6 +1,6 @@
 import { test as base, expect, type APIRequestContext, type Page } from '@playwright/test';
 
-export const ADMIN = { email: 'demo@example.com', password: 'demo-admin-1234' };
+export const ADMIN = { username: 'admin', password: '1111111111' };
 export const INBOX = 'http://127.0.0.1:3001';
 export const NO_AUTH = { cookies: [], origins: [] };
 
@@ -37,7 +37,7 @@ export async function clearInbox(request: APIRequestContext) {
 
 export async function login(page: Page, password = ADMIN.password) {
   await page.goto('/admin/login');
-  await page.getByLabel('이메일').fill(ADMIN.email);
+  await page.getByLabel('아이디').fill(ADMIN.username);
   await page.getByLabel('비밀번호').fill(password);
   await page.getByRole('button', { name: '로그인' }).click();
   await page.waitForURL(/\/admin(\?.*)?$/);

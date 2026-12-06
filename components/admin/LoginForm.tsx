@@ -11,8 +11,20 @@ export function LoginForm({ next }: { next: string }) {
     <form action={formAction} className={styles.form}>
       <input type="hidden" name="next" value={next} />
       <div className={styles.field}>
-        <label htmlFor="login-email">이메일</label>
-        <input id="login-email" name="email" type="email" autoComplete="username" required defaultValue={state.email} key={state.at} />
+        <label htmlFor="login-username">아이디</label>
+        <input
+          id="login-username"
+          name="username"
+          type="text"
+          autoComplete="username"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          maxLength={50}
+          required
+          defaultValue={state.username}
+          key={state.at}
+        />
       </div>
       <div className={styles.field}>
         <label htmlFor="login-password">비밀번호</label>

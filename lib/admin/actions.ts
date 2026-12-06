@@ -529,14 +529,16 @@ export async function sendTestNotificationAction(): Promise<ActionState> {
     subject: '[포트폴리오] 알림 테스트',
     title: '알림 설정이 잘 되었어요',
     fields: [
-      { label: '보낸 사람', value: admin.email },
+      { label: '보낸 계정', value: admin.username },
       { label: '보낸 시각', value: new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) },
     ],
     body: '관리자 페이지의 "테스트 알림 보내기"로 보낸 메시지입니다. 새 방명록이 등록되면 이런 형식으로 알림이 와요.',
     link: `${siteUrl}/admin/settings`,
   });
   revalidatePath('/admin/settings');
-  if (!results.length) return fail('설정된 알림 채널이 없어요. 아래 안내대로 환경변수를 넣어주세요.');
+  if (!results.length) {
+    return fail('설정된 알림 채널이 없어요. 배포 환경변수(GMAIL_USER · GMAIL_APP_PASSWORD 또는 NOTIFY_WEBHOOK_URL)를 넣고 다시 배포해주세요.');
+  }
   const failed = results.filter((r) => !r.ok);
   const label = (ch: string) => (ch === 'email' ? '이메일' : '웹훅');
   if (failed.length) return fail(`보내지 못한 채널: ${failed.map((r) => `${label(r.channel)} (${r.detail})`).join(', ')}`);

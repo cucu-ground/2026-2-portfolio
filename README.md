@@ -19,7 +19,7 @@ npm run demo
 | 주소 | 내용 |
 | --- | --- |
 | http://localhost:3000 | 사이트 |
-| http://localhost:3000/admin | 관리자 화면 (`demo@example.com` / `demo-admin-1234`) |
+| http://localhost:3000/admin | 관리자 화면 (데모 계정: 아이디 `admin` / 비밀번호 `1111111111`) |
 | http://localhost:3001 | 받은 알림함: 방명록을 남기면 알림 메일 · 웹훅이 여기로 옴 |
 
 - 메모리에만 있는 MongoDB를 띄워서 씁니다. `.env.local`의 실제 DB · Gmail 설정은 건드리지 않고, 끄면(Ctrl + C) 데모 데이터는 모두 사라집니다.
@@ -108,7 +108,7 @@ npm run demo
 ```bash
 npm install
 cp .env.example .env.local   # MONGODB_URI, AUTH_SECRET 입력
-npm run create-admin          # 관리자 계정 만들기 (이메일 · 비밀번호 입력)
+npm run create-admin          # 관리자 계정 만들기 (아이디 · 비밀번호 입력)
 npm run dev                   # http://localhost:3000
 ```
 
@@ -161,7 +161,7 @@ npm run test:e2e        # 데모 환경을 띄운 뒤 실제 브라우저(Chromi
 
 `/admin`에 로그인해서 수정하면 저장 즉시 사이트에 반영됩니다. `lib/content.ts`는 DB가 비어 있을 때 처음 한 번 넣는 초기 데이터로만 쓰입니다.
 
-관리자 비밀번호를 잊어버렸으면 서버(또는 `MONGODB_URI`를 운영 DB로 둔 내 컴퓨터)에서 `npm run create-admin`을 같은 이메일로 다시 실행해 새로 정할 수 있습니다.
+관리자 비밀번호를 잊어버렸으면 서버(또는 `MONGODB_URI`를 운영 DB로 둔 내 컴퓨터)에서 `npm run create-admin`을 같은 아이디로 다시 실행해 새로 정할 수 있습니다.
 
 ## 폴더 구조
 

@@ -3,9 +3,9 @@
 //   npm run create-admin
 //
 // .env.local의 MONGODB_URI에 연결해서 계정을 만든다. 비밀번호는 화면에 표시되지 않고, bcrypt 해시로만 저장된다.
-// 같은 이메일이 이미 있으면 비밀번호를 새로 정할지 묻는다. (새로 정하면 로그인해 있던 세션은 모두 풀린다)
+// 같은 아이디가 이미 있으면 비밀번호를 새로 정할지 묻는다. (새로 정하면 로그인해 있던 세션은 모두 풀린다)
 //
-// 자동화(CI · 데모)용: ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_NAME 환경변수를 주면 묻지 않고 바로 만든다.
+// 자동화(CI · 데모)용: ADMIN_USERNAME, ADMIN_PASSWORD, ADMIN_NAME 환경변수를 주면 묻지 않고 바로 만든다.
 
 import path from 'node:path';
 import readline from 'node:readline';
@@ -24,6 +24,8 @@ for (const file of ['.env.local', '.env']) {
 }
 
 const MIN_PASSWORD = 10;
+// 아이디: 영문 소문자 · 숫자 · . _ - @ (3~50자)
+const USERNAME_RE = /^[a-z0-9._@-]{3,50}$/;
 
 function ask(question, { hidden = false } = {}) {
   return new Promise((resolve) => {
@@ -55,25 +57,25 @@ async function main() {
     process.exit(1);
   }
 
-  const auto = Boolean(process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD);
+  const auto = Boolean(process.env.ADMIN_USERNAME && process.env.ADMIN_PASSWORD);
   if (!auto && !process.stdin.isTTY) {
-    console.error('터미널에서 직접 실행하거나 ADMIN_EMAIL / ADMIN_PASSWORD 환경변수를 주세요.');
+    console.error('터미널에서 직접 실행하거나 ADMIN_USERNAME / ADMIN_PASSWORD 환경변수를 주세요.');
     process.exit(1);
   }
 
-  const email = (auto ? process.env.ADMIN_EMAIL : await ask('관리자 이메일: ')).trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    console.error('이메일 형식이 올바르지 않습니다.');
+  const username = (auto ? process.env.ADMIN_USERNAME : await ask('관리자 아이디: ')).trim().toLowerCase();
+  if (!USERNAME_RE.test(username)) {
+    console.error('아이디는 영문 소문자 · 숫자 · . _ - @ 로 3~50자여야 합니다.');
     process.exit(1);
   }
 
   await mongoose.connect(uri, { serverSelectionTimeoutMS: 8000, ...dbNameOption(uri) });
   const admins = mongoose.connection.collection('admins');
-  await admins.createIndex({ email: 1 }, { unique: true });
-  const existing = await admins.findOne({ email });
+  await admins.createIndex({ username: 1 }, { unique: true });
+  const existing = await admins.findOne({ username });
 
   if (existing && !auto) {
-    const answer = await ask(`${email} 계정이 이미 있어요. 비밀번호를 새로 정할까요? (y/N) `);
+    const answer = await ask(`${username} 계정이 이미 있어요. 비밀번호를 새로 정할까요? (y/N) `);
     if (!/^y(es)?$/i.test(answer.trim())) {
       console.log('그대로 두었습니다.');
       await mongoose.disconnect();
@@ -103,10 +105,10 @@ async function main() {
 
   if (existing) {
     await admins.updateOne({ _id: existing._id }, { $set: { passwordHash, name, passwordChangedAt: now, updatedAt: now } });
-    console.log(`✓ ${email} 계정의 비밀번호를 새로 정했습니다. (로그인해 있던 세션은 모두 풀렸어요)`);
+    console.log(`✓ ${username} 계정의 비밀번호를 새로 정했습니다. (로그인해 있던 세션은 모두 풀렸어요)`);
   } else {
-    await admins.insertOne({ email, name, passwordHash, createdAt: now, updatedAt: now });
-    console.log(`✓ 관리자 계정을 만들었습니다: ${email}`);
+    await admins.insertOne({ username, name, passwordHash, createdAt: now, updatedAt: now });
+    console.log(`✓ 관리자 계정을 만들었습니다: ${username}`);
   }
   console.log('  /admin/login 에서 로그인할 수 있어요.');
   await mongoose.disconnect();

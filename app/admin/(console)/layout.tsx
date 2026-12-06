@@ -21,7 +21,7 @@ export default async function ConsoleLayout({ children }: { children: ReactNode 
         </Link>
         <AdminNav unseen={counts.unseen} />
         <div className={styles.sideFoot}>
-          <span title={admin.email}>{admin.name}</span>
+          <span title={admin.username}>{admin.name}</span>
           <Link href="/" target="_blank" rel="noopener">
             사이트 보기 ↗
           </Link>

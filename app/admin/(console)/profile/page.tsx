@@ -80,7 +80,7 @@ export default async function AdminProfilePage() {
             label="블로그 RSS 주소"
             type="url"
             defaultValue={p?.links.rss}
-            hint="최신 글 4개를 홈 화면에 보여줘요. 티스토리는 블로그 주소 뒤에 /rss. 비우면 블로그 섹션이 숨겨져요."
+            hint="최신 글 4개를 홈 화면에 보여줘요. 티스토리는 블로그 주소 뒤에 /rss, 네이버 블로그는 https://rss.blog.naver.com/아이디.xml. 비우면 블로그 섹션이 숨겨져요."
           />
         </fieldset>
 

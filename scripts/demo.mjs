@@ -40,7 +40,7 @@ const SMTP_PORT = Number(process.env.DEMO_SMTP_PORT || 1025);
 const APP_URL = `http://localhost:${APP_PORT}`;
 const INBOX_URL = `http://localhost:${INBOX_PORT}`;
 
-const DEMO_ADMIN = { email: 'demo@example.com', password: 'demo-admin-1234', name: 'cucu (데모)' };
+const DEMO_ADMIN = { username: 'admin', password: '1111111111', name: 'cucu (데모)' };
 const DEMO_ENTRY_PASSWORD = '1234';
 const OWNER_EMAIL = 'owner@example.com';
 
@@ -235,12 +235,12 @@ function pick(random, weighted) {
 
 async function seedDemoData(db) {
   // 1) 관리자 계정
-  await db.collection('admins').createIndex({ email: 1 }, { unique: true });
+  await db.collection('admins').createIndex({ username: 1 }, { unique: true });
   await db.collection('admins').updateOne(
-    { email: DEMO_ADMIN.email },
+    { username: DEMO_ADMIN.username },
     {
       $setOnInsert: {
-        email: DEMO_ADMIN.email,
+        username: DEMO_ADMIN.username,
         name: DEMO_ADMIN.name,
         passwordHash: await bcrypt.hash(DEMO_ADMIN.password, 12),
         createdAt: new Date(),
@@ -447,7 +447,7 @@ async function main() {
 
   사이트          ${APP_URL}
   관리자 화면     ${APP_URL}/admin
-                  이메일 ${DEMO_ADMIN.email} / 비밀번호 ${DEMO_ADMIN.password}
+                  아이디 ${DEMO_ADMIN.username} / 비밀번호 ${DEMO_ADMIN.password}
   받은 알림함     ${INBOX_URL}   (방명록 알림 메일 · 웹훅이 여기로 와요)
   예시 방명록 글의 수정 · 삭제 비밀번호: ${DEMO_ENTRY_PASSWORD}
   블로그 섹션     ${SAMPLE_RSS ? '예시 RSS 사용 중' : '실제 티스토리 RSS (인터넷 연결 필요)'}

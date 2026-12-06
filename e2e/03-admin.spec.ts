@@ -24,10 +24,10 @@ test.describe('⑥ 관리자 로그인 보호', () => {
     const res = await request.get('/admin/login');
     expect(res.headers()['x-robots-tag']).toBe('noindex, nofollow');
 
-    await page.getByLabel('이메일').fill(ADMIN.email);
+    await page.getByLabel('아이디').fill(ADMIN.username);
     await page.getByLabel('비밀번호').fill('wrong-password-123');
     await page.getByRole('button', { name: '로그인' }).click();
-    await expect(page.locator('form').getByRole('alert')).toHaveText('이메일 또는 비밀번호가 올바르지 않습니다.');
+    await expect(page.locator('form').getByRole('alert')).toHaveText('아이디 또는 비밀번호가 올바르지 않습니다.');
 
     // 로그인하면 원래 가려던 화면으로
     await page.getByLabel('비밀번호').fill(ADMIN.password);
@@ -372,7 +372,7 @@ test.describe('⑥ 관리자 화면', () => {
     const context = await browser.newContext({ baseURL: 'http://localhost:3000', storageState: NO_AUTH, extraHTTPHeaders: { 'x-forwarded-for': randomIp() } });
     const page = await context.newPage();
     await page.goto('/admin/login');
-    await page.getByLabel('이메일').fill(ADMIN.email);
+    await page.getByLabel('아이디').fill(ADMIN.username);
     await page.getByLabel('비밀번호').fill(ADMIN.password);
     await page.getByRole('button', { name: '로그인' }).click();
     await page.waitForURL(/\/admin$/);
